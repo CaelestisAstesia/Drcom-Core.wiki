@@ -7,8 +7,8 @@
 在构建本项目时，我们遵循了以下核心原则：
 
   * **关注点分离 (SoC)**：核心引擎只管生命周期，协议策略只管数据包交互，网络层只管收发 IO。
-  * **配置与状态分离**：配置 (`Config`) 是只读的，状态 (`State`) 是易变的。
-  * **无状态协议逻辑**：封包构建函数 (`packets.py`) 是纯函数，不持有任何副作用。
+  * **配置与状态分离**：配置 (`DrcomConfig`) 是只读的，状态 (`DrcomState`) 是易变的。
+  * **无状态协议逻辑**：封包构建模块 (`packets.py`) 是纯函数集合，不持有任何副作用。
   * **类型安全**：利用 Python 3.13 的类型系统，消除隐式转换带来的 Bug。
 
 ## 2\. 宏观架构图
@@ -17,25 +17,23 @@
 
 ```mermaid
 graph TD
-    User[用户代码 / CLI] -->|调用| Core[核心引擎 (DrcomCore)]
+    User[用户代码 / CLI] -->|调用| Core["核心引擎 (DrcomCore)"]
     
     subgraph "Drcom-Core Library"
-        Core -->|读取| Config[配置 (DrcomConfig)]
-        Core -->|持有| State[状态 (DrcomState)]
-        Core -->|驱动| Net[网络层 (NetworkClient)]
+        Core -->|读取| Config["配置 (DrcomConfig)"]
+        Core -->|持有| State["状态 (DrcomState)"]
+        Core -->|驱动| Net["网络层 (NetworkClient)"]
         
-        Core -->|委托| Strategy[协议策略 (BaseProtocol)]
+        Core -->|委托| Strategy["协议策略 (BaseProtocol)"]
         
-        Strategy -.->|实现| D_Proto[D版协议 (Protocol520D)]
-        Strategy -.->|实现| P_Proto[P版协议 (ProtocolPPPoE)]
+        Strategy -.->|实现| D_Proto["D版协议 (Protocol520D)"]
+        Strategy -.->|实现| P_Proto["P版协议 (ProtocolPPPoE)"]
         
         D_Proto -->|读写| State
         D_Proto -->|调用| Net
-        D_Proto -->|调用| Packets[封包构建器 (Packets)]
+        D_Proto -->|调用| Packets["封包构建器 (Packets)"]
     end
 ```
-
------
 
 ## 3\. 核心组件详解
 
@@ -86,8 +84,6 @@ graph TD
       * 使用 `@dataclass(frozen=True)` 定义，确保运行时不可修改。
       * 在加载阶段即完成强类型校验（如将 Hex 字符串 `"dc 02"` 清洗并转换为 `b'\xdc\x02'`），保证后续逻辑拿到的数据绝对干净。
 
------
-
 ## 4\. 关键流程分析
 
 ### 4.1 登录流程 (Login Flow)
@@ -119,8 +115,6 @@ D版协议的心跳机制较为特殊，分为两个阶段：
       * **状态机**:
           * **Init 阶段**: 刚登录时，连续发送 2 个 Type=1 包和 1 个 Type=3 包，建立初始序列。
           * **Loop 阶段**: 之后每次心跳，发送 1 个 Type=1 包和 1 个 Type=3 包。
-
------
 
 ## 5\. 目录结构说明
 
