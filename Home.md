@@ -9,8 +9,7 @@
 * [快速开始](Quick-Start) - 完整的 Python 调用示例
 
 ### ⚙️ 配置手册
-* **[配置文件详解](Configuration)** - `config.toml` 所有参数的详细说明 (必读)
-* [环境变量配置](Environment-Variables) - Docker/云原生环境配置指南
+* [配置文件详解](Configuration) - `config.toml` 所有参数的详细说明和使用环境变量传递配置
 
 ### 🛠️ 架构与原理
 * [架构设计](Architecture) - 理解 Engine + Strategy 模式
