@@ -13,7 +13,6 @@
 
 ### 🛠️ 架构与原理
 * [架构设计](Architecture) - 理解 Engine + Strategy 模式
-* [D版协议分析](Protocol-D-Analysis) - Challenge, KeepAlive 机制解析
 
 ### 📅 其他
 * [更新日志](Changelog) - 版本历史
