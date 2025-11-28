@@ -62,7 +62,7 @@ python -m venv .venv
 
 ```bash
 # 1. 克隆仓库
-git clone [https://github.com/YourUsername/Drcom-Core.git](https://github.com/YourUsername/Drcom-Core.git)
+git clone [https://github.com/CaelestisAstesia/Drcom-Core.git](https://github.com/CaelestisAstesia/Drcom-Core.git)
 
 # 2. 进入目录
 cd Drcom-Core
