@@ -18,7 +18,7 @@ python --version
 
 ````
 
-如果显示的版本低于 3.13，请前往 [[Python 官网](https://www.python.org/downloads/)](https://www.python.org/downloads/) 下载并升级。
+如果显示的版本低于 3.13，请前往 [Python官网](https://www.python.org/downloads/) 下载并升级。
 
 -----
 
